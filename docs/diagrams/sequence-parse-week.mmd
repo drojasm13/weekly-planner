@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as Usuario
+    participant FE as Frontend
+    participant API as Backend API
+    participant P as Parser Service
+
+    U->>FE: Escribe descripción semanal
+    U->>FE: Clic en "Analizar semana"
+    FE->>API: POST /api/planner/parse
+    API->>P: Procesar texto
+    P-->>API: Lista de eventos borrador
+    API-->>FE: Response con events y warnings
+    FE-->>U: Mostrar borrador editable

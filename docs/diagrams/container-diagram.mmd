@@ -1,0 +1,21 @@
+flowchart TD
+    subgraph Frontend
+        FE[React + TypeScript App]
+    end
+
+    subgraph Backend
+        API[FastAPI Service]
+        PARSER[Parser Service]
+        CAL[Calendar Service]
+    end
+
+    subgraph Google
+        OAUTH[Google OAuth 2.0]
+        GCAL[Google Calendar API]
+    end
+
+    FE --> API
+    API --> PARSER
+    API --> CAL
+    FE --> OAUTH
+    CAL --> GCAL

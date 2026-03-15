@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant U as Usuario
+    participant FE as Frontend
+    participant API as Backend API
+    participant C as Calendar Service
+    participant G as Google Calendar API
+
+    U->>FE: Revisa y confirma borrador
+    FE->>API: POST /api/calendar/create-events
+    API->>C: Crear eventos válidos
+    C->>G: Insert events
+    G-->>C: Event IDs y links
+    C-->>API: Resultado por evento
+    API-->>FE: Response con creados y errores
+    FE-->>U: Mostrar resultado final

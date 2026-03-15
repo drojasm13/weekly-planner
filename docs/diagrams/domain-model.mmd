@@ -1,0 +1,33 @@
+classDiagram
+    class DraftEvent {
+        +string localId
+        +string title
+        +string date
+        +string startTime
+        +string endTime
+        +string description
+        +string location
+        +bool isDeleted
+    }
+
+    class ParseWeekRequest {
+        +string weekText
+        +string timeZone
+        +string referenceDate
+    }
+
+    class ParseWeekResponse {
+        +DraftEvent[] events
+        +string[] warnings
+    }
+
+    class CreateCalendarEventsRequest {
+        +string timeZone
+        +DraftEvent[] events
+    }
+
+    class CreateCalendarEventsResponse {
+        +int createdCount
+        +CreatedEvent[] createdEvents
+        +CreateError[] errors
+    }
